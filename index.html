@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gustavo & Lu vão pra Amsterdã 🇳🇱</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, #fff7ed 0%, #fef3e2 200px, #f8fafc 500px);
+  color: #1f2937;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 80px; }
+
+/* ---------- HERO ---------- */
+.hero {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffb703 100%);
+  border-radius: 20px; padding: 28px 28px 24px; color: white;
+  position: relative; overflow: hidden;
+  box-shadow: 0 10px 30px -10px rgba(255,107,53,0.5);
+}
+.hero::after {
+  content: "🌷"; position: absolute; right: -10px; bottom: -30px;
+  font-size: 140px; opacity: 0.18; transform: rotate(-10deg);
+}
+.hero h1 { margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+.hero .sub { font-size: 14px; opacity: 0.95; margin-bottom: 6px; }
+.hero .hotel-line {
+  font-size: 12.5px; opacity: 0.92; margin-bottom: 16px;
+  background: rgba(255,255,255,0.18); display: inline-block;
+  padding: 5px 12px; border-radius: 999px;
+}
+.hero .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.hero .badge { background: rgba(255,255,255,0.22); backdrop-filter: blur(4px); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.countdown { display: flex; gap: 10px; position: relative; z-index: 1; }
+.countdown .box { background: rgba(255,255,255,0.95); color: #ea580c; border-radius: 12px; padding: 10px 6px; text-align: center; min-width: 62px; flex: 1; }
+.countdown .box .num { font-size: 24px; font-weight: 800; line-height: 1; }
+.countdown .box .lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.75; }
+
+/* ---------- PROGRESS ---------- */
+.progress-card { margin-top: 16px; background: white; border-radius: 16px; padding: 16px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 16px; }
+.progress-card .ring { width: 54px; height: 54px; flex-shrink: 0; }
+.progress-card .txt strong { font-size: 15px; }
+.progress-card .txt div { font-size: 12.5px; color: #6b7280; margin-top: 2px; }
+
+/* ---------- TABS ---------- */
+.tabs { display: flex; gap: 6px; overflow-x: auto; margin: 24px 0 16px; padding-bottom: 4px; }
+.tab { flex-shrink: 0; padding: 10px 16px; border-radius: 12px; background: white; border: 2px solid transparent; cursor: pointer; font-weight: 700; font-size: 13px; color: #6b7280; box-shadow: 0 1px 4px rgba(0,0,0,0.06); text-align: center; transition: all 0.15s; }
+.tab .d { font-size: 10.5px; font-weight: 600; opacity: 0.7; display:block; }
+.tab.active { background: #fff7ed; border-color: #ff6b35; color: #ea580c; }
+.tab .count { display: inline-block; margin-left: 4px; font-size: 10px; background: #ff6b35; color: white; border-radius: 999px; padding: 1px 6px; opacity: 0; transition: opacity .15s; }
+.tab .count.show { opacity: 1; }
+
+/* ---------- DAY PANEL ---------- */
+.day-panel { display: none; }
+.day-panel.active { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(4px);} to {opacity:1; transform: translateY(0);} }
+.day-header { margin-bottom: 14px; }
+.day-header h2 { margin: 0 0 2px; font-size: 20px; font-weight: 800; }
+.day-header p { margin: 0; font-size: 13px; color: #6b7280; }
+
+.period { background: white; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.period h3 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; color: #ea580c; display: flex; align-items: center; gap: 6px; }
+
+.item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 6px; border-radius: 10px; transition: background .1s; border-bottom: 1px solid #f3f4f6; }
+.item:last-child { border-bottom: none; }
+.item:hover { background: #fff7ed; }
+.item input[type=checkbox] { margin-top: 5px; width: 18px; height: 18px; accent-color: #ff6b35; flex-shrink: 0; cursor: pointer; }
+
+.thumb {
+  width: 72px; height: 56px; border-radius: 12px; flex-shrink: 0;
+  overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+}
+.thumb svg { display: block; width: 100%; height: 100%; }
+
+.item .item-txt { flex: 1; min-width: 0; }
+.item .item-txt .name { font-size: 14px; font-weight: 700; color: #1f2937; }
+.item.checked .item-txt .name { text-decoration: line-through; color: #9ca3af; }
+.item .item-txt .desc { font-size: 12.5px; color: #6b7280; margin-top: 2px; }
+.item .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.item .meta span, .item .meta a {
+  font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+}
+.meta .addr { background: #f3f4f6; color: #4b5563; }
+.meta .dist { background: #eef2ff; color: #4338ca; }
+.meta .link { background: #fff1e8; color: #ea580c; }
+.meta .link:hover { background: #ffe4d1; }
+
+.item .del { background: none; border: none; color: #d1d5db; cursor: pointer; font-size: 16px; padding: 2px 6px; flex-shrink: 0; align-self: flex-start; }
+.item .del:hover { color: #ef4444; }
+
+.add-row { display: flex; gap: 8px; margin-top: 10px; }
+.add-row input { flex: 1; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 8px 12px; font-size: 13.5px; outline: none; }
+.add-row input:focus { border-color: #ff6b35; }
+.add-row button { background: #ff6b35; color: white; border: none; border-radius: 10px; padding: 8px 16px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.add-row button:hover { background: #ea580c; }
+
+/* ---------- BUCKET LIST ---------- */
+.bucket { background: white; border-radius: 16px; padding: 18px 20px; margin-top: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.bucket h2 { font-size: 16px; margin: 0 0 4px; display: flex; align-items: center; gap: 6px; }
+.bucket p.hint { font-size: 12.5px; color: #6b7280; margin: 0 0 14px; }
+.bucket-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.bucket-chip { border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 12px; cursor: pointer; transition: all .12s; display: flex; gap: 10px; align-items: flex-start; }
+.bucket-chip:hover { border-color: #ff6b35; background: #fff7ed; }
+.bucket-chip.saved { background: #fff7ed; border-color: #ff6b35; }
+.bucket-chip .thumb { width: 58px; height: 46px; }
+.bucket-chip .b-txt { flex: 1; min-width: 0; }
+.bucket-chip .b-name { font-size: 13px; font-weight: 700; color: #1f2937; }
+.bucket-chip.saved .b-name { color: #ea580c; }
+.bucket-chip .tick { margin-left: auto; opacity: 0; font-size: 14px; }
+.bucket-chip.saved .tick { opacity: 1; }
+
+.legend {
+  font-size: 11.5px; color: #9ca3af; background: #f9fafb; border-radius: 10px;
+  padding: 8px 12px; margin-top: 8px; line-height: 1.5;
+}
+
+.footer-note { text-align: center; font-size: 12px; color: #9ca3af; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Gustavo & Lu em Amsterdã 🚲🌷</h1>
+    <div class="sub">CWB → AMS · 2 a 7 de setembro de 2026</div>
+    <div class="hotel-line">🏨 Base: Inntel Hotels Amsterdam Centre — Nieuwezijds Kolk 19, 1012 PV Amsterdam</div>
+    <div class="badges">
+      <div class="badge">✈️ Chegada qua. 2/9</div>
+      <div class="badge">🏨 6 noites</div>
+      <div class="badge">🛫 Partida seg. 7/9</div>
+    </div>
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <div class="progress-card">
+    <svg class="ring" viewBox="0 0 36 36">
+      <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#f3f4f6" stroke-width="3.5"/>
+      <path id="ringFg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#ff6b35" stroke-width="3.5" stroke-dasharray="0, 100" stroke-linecap="round"/>
+    </svg>
+    <div class="txt">
+      <strong id="progressCount">0 experiências escolhidas</strong>
+      <div>Marca tudo que vocês querem fazer — endereço, distância do hotel e link de ingresso já vêm junto</div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+
+  <div class="bucket">
+    <h2>💡 Ideias soltas / bucket list</h2>
+    <p class="hint">Coisas que não são de um dia específico ainda — clica pra guardar na lista de "quero fazer" (depois é só encaixar no dia certo na conversa)</p>
+    <div class="bucket-grid" id="bucketGrid"></div>
+  </div>
+
+  <div class="bucket">
+    <h2>🚄 Bate-voltas (trocando um dia do roteiro)</h2>
+    <p class="hint">Se quiserem abrir mão de um dia em Amsterdã pra conhecer outra cidade — de trem, de avião ou de barco+ônibus. Clica pra guardar como ideia.</p>
+    <div id="daytripGroups"></div>
+  </div>
+
+  <div class="legend">🎨 As ilustrações são desenhos vetoriais por categoria, não fotos reais — o arquivo funciona offline e não carrega imagens da internet. Clica em "endereço" pra abrir a localização exata no Google Maps (aí sim com fotos reais do lugar).</div>
+
+  <div class="footer-note">feito com 🧡 pra essa viagem — vamos completando juntos conforme surgem ideias</div>
+</div>
+
+<script>
+const TRIP_DATE = new Date("2026-09-02T00:00:00");
+function tick() {
+  const now = new Date();
+  let diff = TRIP_DATE - now;
+  const el = document.getElementById('countdown');
+  if (diff <= 0) { el.innerHTML = '<div class="box" style="min-width:100%"><div class="num">🎉 Boa viagem!</div></div>'; return; }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff % 86400000 / 3600000);
+  const m = Math.floor(diff % 3600000 / 60000);
+  const s = Math.floor(diff % 60000 / 1000);
+  el.innerHTML = `
+    <div class="box"><div class="num">${d}</div><div class="lbl">dias</div></div>
+    <div class="box"><div class="num">${h}</div><div class="lbl">horas</div></div>
+    <div class="box"><div class="num">${m}</div><div class="lbl">min</div></div>
+    <div class="box"><div class="num">${s}</div><div class="lbl">seg</div></div>
+  `;
+}
+setInterval(tick, 1000); tick();
+
+function mapLink(addr) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`; }
+
+// Cada chave mapeia pra uma "cena" ilustrada (template) + cor de destaque.
+// São ilustrações vetoriais originais (não fotos) — ver nota no rodapé do site.
+const ICO = {
+  square:   ["museum", "#f59e0b"], palace:  ["museum", "#eab308"], church:   ["museum", "#6366f1"],
+  market:   ["market", "#ec4899"], courtyard:["park",  "#10b981"], tower:    ["towerview","#64748b"],
+  redlight: ["canal",  "#b91c1c"], museum:  ["museum", "#8b5cf6"], anne:     ["museum", "#0ea5e9"],
+  streets:  ["canal",  "#f97316"], jordaan: ["canal",  "#22c55e"], cafe:     ["market", "#a16207"],
+  boat:     ["boat",   "#0891b2"], park:    ["park",   "#22c55e"], food:     ["market", "#facc15"],
+  hall:     ["market", "#ef4444"], bike:    ["transit","#16a34a"], ferry:    ["boat",   "#0284c7"],
+  view:     ["towerview","#7c3aed"], ndsm:  ["transit","#db2777"], night:    ["canal",  "#4338ca"],
+  suitcase: ["transit","#78716c"], gift:    ["transit","#e11d48"], flight:   ["transit","#0ea5e9"],
+  windmill: ["windmill","#65a30d"], village:["boat",   "#0891b2"], beer:     ["market", "#d97706"],
+  science:  ["museum", "#0ea5e9"], body:    ["museum", "#e11d48"], house:    ["canal",  "#92400e"],
+  cheese:   ["market", "#facc15"], sunset:  ["towerview","#f97316"], cook:   ["market", "#f97316"],
+};
+
+const SKY = "#dbeafe", WATER = "#7dd3fc", GRASS = "#bbf7d0";
+
+const SCENES = {
+  canal: (c) => `<rect width="100" height="100" fill="${SKY}"/>
+    <rect y="62" width="100" height="38" fill="${WATER}"/>
+    <rect x="4" y="30" width="26" height="34" fill="${c}"/><polygon points="4,30 17,16 30,30" fill="${c}"/>
+    <rect x="34" y="22" width="26" height="42" fill="#ffffff" opacity="0.85"/><polygon points="34,22 47,8 60,22" fill="#ffffff" opacity="0.85"/>
+    <rect x="64" y="34" width="26" height="30" fill="${c}" opacity="0.7"/><polygon points="64,34 77,20 90,34" fill="${c}" opacity="0.7"/>
+    <circle cx="47" cy="38" r="3" fill="#fef3c7"/><circle cx="20" cy="46" r="3" fill="#fef3c7"/>
+    <rect y="70" width="100" height="3" fill="#ffffff" opacity="0.35"/>`,
+  museum: (c) => `<rect width="100" height="100" fill="${SKY}"/>
+    <rect x="10" y="55" width="80" height="35" fill="${c}"/>
+    <polygon points="4,55 50,25 96,55" fill="${c}"/>
+    <rect x="20" y="60" width="8" height="30" fill="#ffffff" opacity="0.8"/>
+    <rect x="34" y="60" width="8" height="30" fill="#ffffff" opacity="0.8"/>
+    <rect x="58" y="60" width="8" height="30" fill="#ffffff" opacity="0.8"/>
+    <rect x="72" y="60" width="8" height="30" fill="#ffffff" opacity="0.8"/>
+    <rect x="0" y="88" width="100" height="12" fill="#e5e7eb"/>`,
+  market: (c) => `<rect width="100" height="100" fill="#fff7ed"/>
+    <polygon points="10,45 50,25 90,45" fill="${c}"/>
+    <rect x="10" y="45" width="80" height="8" fill="#ffffff"/>
+    <rect x="16" y="53" width="10" height="30" fill="#ffffff" opacity="0.7"/>
+    <rect x="34" y="53" width="10" height="30" fill="${c}" opacity="0.5"/>
+    <rect x="52" y="53" width="10" height="30" fill="#ffffff" opacity="0.7"/>
+    <rect x="70" y="53" width="10" height="30" fill="${c}" opacity="0.5"/>
+    <circle cx="24" cy="80" r="6" fill="${c}"/><circle cx="60" cy="82" r="6" fill="${c}"/><circle cx="76" cy="78" r="6" fill="${c}"/>`,
+  park: (c) => `<rect width="100" height="100" fill="${SKY}"/>
+    <rect y="65" width="100" height="35" fill="${GRASS}"/>
+    <circle cx="28" cy="48" r="16" fill="${c}"/><rect x="25" y="60" width="6" height="14" fill="#92400e"/>
+    <circle cx="68" cy="42" r="20" fill="${c}" opacity="0.75"/><rect x="64" y="58" width="7" height="18" fill="#92400e"/>
+    <rect x="42" y="80" width="20" height="4" fill="#a8a29e"/><rect x="45" y="70" width="4" height="14" fill="#a8a29e"/><rect x="57" y="70" width="4" height="14" fill="#a8a29e"/>`,
+  boat: (c) => `<rect width="100" height="100" fill="${SKY}"/>
+    <rect y="60" width="100" height="40" fill="${WATER}"/>
+    <path d="M20 62 Q50 40 80 62 L74 78 Q50 66 26 78 Z" fill="${c}"/>
+    <rect x="42" y="45" width="16" height="18" fill="#ffffff"/>
+    <line x1="10" y1="86" x2="30" y2="86" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+    <line x1="70" y1="90" x2="92" y2="90" stroke="#ffffff" stroke-width="2" opacity="0.6"/>`,
+  towerview: (c) => `<rect width="100" height="100" fill="${SKY}"/>
+    <circle cx="78" cy="22" r="9" fill="#fde68a"/>
+    <rect y="80" width="100" height="20" fill="${GRASS}"/>
+    <polygon points="42,80 50,10 58,80" fill="${c}"/>
+    <rect x="46" y="18" width="8" height="8" fill="#ffffff" opacity="0.8"/>
+    <circle cx="50" cy="30" r="12" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>`,
+  transit: (c) => `<rect width="100" height="100" fill="#f8fafc"/>
+    <rect y="78" width="100" height="4" fill="#e5e7eb"/>
+    <circle cx="30" cy="72" r="10" fill="none" stroke="${c}" stroke-width="4"/>
+    <circle cx="68" cy="72" r="10" fill="none" stroke="${c}" stroke-width="4"/>
+    <path d="M30 72 L46 50 L62 50 L68 72 M40 58 L58 58" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  windmill: (c) => `<rect width="100" height="100" fill="${SKY}"/>
+    <rect y="75" width="100" height="25" fill="${GRASS}"/>
+    <polygon points="46,75 54,75 52,30 48,30" fill="${c}"/>
+    <circle cx="50" cy="32" r="5" fill="${c}"/>
+    <line x1="50" y1="32" x2="50" y2="10" stroke="${c}" stroke-width="4"/>
+    <line x1="50" y1="32" x2="72" y2="32" stroke="${c}" stroke-width="4"/>
+    <line x1="50" y1="32" x2="50" y2="54" stroke="${c}" stroke-width="4"/>
+    <line x1="50" y1="32" x2="28" y2="32" stroke="${c}" stroke-width="4"/>`,
+};
+
+function sceneSvg(template, color) {
+  const fn = SCENES[template] || SCENES.museum;
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${fn(color)}</svg>`;
+}
+function thumb(key) {
+  const [template, color] = ICO[key] || ["museum", "#6b7280"];
+  return `<div class="thumb">${sceneSvg(template, color)}</div>`;
+}
+
+function metaHtml(it) {
+  let parts = "";
+  if (it.addr) parts += `<a class="addr" href="${mapLink(it.addr)}" target="_blank" rel="noopener">📍 ${it.addr}</a>`;
+  if (it.dist) parts += `<span class="dist">🚶 ${it.dist} do hotel</span>`;
+  if (it.link) parts += `<a class="link" href="${it.link}" target="_blank" rel="noopener">🎟️ ${it.linkLabel || 'Ingressos oficiais'}</a>`;
+  return parts ? `<div class="meta">${parts}</div>` : "";
+}
+
+const DAYS = [
+  { id: "d1", label: "Qua 2/9", sub: "Chegada", title: "Chegada em Amsterdã", date: "Quarta, 2 de setembro",
+    periods: [
+      { name: "Tarde ✈️", items: [
+        { icon:"flight", n: "Pouso e transfer até o Inntel", d: "voo chega 14:20 — check-in a partir das 15h" },
+        { icon:"square", n: "Praça Dam ao entardecer", d: "coração da cidade, ótimo pra primeira caminhada", addr: "Dam, 1012 JS Amsterdam", dist: "≈350 m · 4 min a pé" },
+      ]},
+      { name: "Noite 🌙", items: [
+        { icon:"cafe", n: "Jantar tranquilo pertinho do hotel", d: "primeiro dia, sem pressa — jet lag é real" },
+        { icon:"suitcase", n: "Dormir cedo pra render o resto da viagem", d: "" },
+      ]},
+    ]},
+  { id: "d2", label: "Qui 3/9", sub: "Centro histórico", title: "Centro histórico e mercados", date: "Quinta, 3 de setembro",
+    periods: [
+      { name: "Manhã ☀️", items: [
+        { icon:"palace", n: "Palácio Real (Koninklijk Paleis)", d: "por dentro ou só por fora, já vale", addr: "Dam 1, 1012 JS Amsterdam", dist: "≈350 m · 4 min a pé", link:"https://www.paleisamsterdam.nl/en/", linkLabel:"paleisamsterdam.nl" },
+        { icon:"church", n: "Nieuwe Kerk", d: "igreja histórica bem ao lado do palácio", addr: "Dam, 1012 NW Amsterdam", dist: "≈350 m · 4 min a pé", link:"https://www.nieuwekerk.nl/en/", linkLabel:"nieuwekerk.nl" },
+        { icon:"market", n: "Bloemenmarkt (mercado flutuante de flores)", d: "tulipas, bulbos, souvenirs — entrada livre", addr: "Singel, entre Muntplein e Koningsplein, 1012 DH", dist: "≈900 m · 11 min a pé" },
+      ]},
+      { name: "Tarde 🚶", items: [
+        { icon:"courtyard", n: "Begijnhof", d: "pátio escondido e tranquilo, entrada livre — respeitem o silêncio, é área residencial", addr: "Nieuwezijds Voorburgwal 371 (entrada por Begijnensteeg), 1012 AB", dist: "≈600 m · 8 min a pé" },
+        { icon:"tower", n: "Munttoren (Torre da Moeda)", d: "ponto icônico de foto, só exterior", addr: "Muntplein, 1012 WR Amsterdam", dist: "≈900 m · 11 min a pé" },
+        { icon:"redlight", n: "Explorar De Wallen de dia", d: "arquitetura histórica, bem diferente à noite", addr: "Oudezijds Voorburgwal, 1012 Amsterdam", dist: "≈450 m · 6 min a pé" },
+      ]},
+      { name: "Noite 🍽️", items: [
+        { icon:"cafe", n: "Jantar num restaurante local", d: "provar rijsttafel (prato indonésio-holandês)" },
+      ]},
+    ]},
+  { id: "d3", label: "Sex 4/9", sub: "Canais & Jordaan", title: "Canais, Jordaan e Anne Frank House", date: "Sexta, 4 de setembro",
+    periods: [
+      { name: "Manhã 🏛️", items: [
+        { icon:"anne", n: "Anne Frank House", d: "⚠️ ingresso só online, libera às terças 10h (CEST) pra 6 semanas depois — reservar com bastante antecedência", addr: "Westermarkt 20, 1016 GV Amsterdam", dist: "≈1,1 km · 14 min a pé", link:"https://www.annefrank.org/en/museum/tickets/", linkLabel:"annefrank.org (site oficial)" },
+        { icon:"streets", n: "Nine Streets (De 9 Straatjes)", d: "lojinhas, cafés, ótimo pra andar sem pressa", addr: "De 9 Straatjes, entre Herengracht e Prinsengracht", dist: "≈800 m · 10 min a pé" },
+      ]},
+      { name: "Tarde 🌳", items: [
+        { icon:"jordaan", n: "Passear pelo Jordaan", d: "bairro mais charmoso, canais menores", addr: "Jordaan, 1015-1016 Amsterdam", dist: "≈1 km · 13 min a pé" },
+        { icon:"cafe", n: "Parar num brown café (bar tradicional)", d: "experiência bem amsterdamesa" },
+      ]},
+      { name: "Noite 🚤", items: [
+        { icon:"boat", n: "Passeio de barco ao pôr do sol", d: "Lovers Canal Cruises — saída atrás da Estação Central, todo dia até 21h45", addr: "Prins Hendrikkade 25, 1012 TM Amsterdam", dist: "≈550 m · 7 min a pé", link:"https://www.lovers.nl/amsterdam-city-canal-cruises/", linkLabel:"lovers.nl" },
+      ]},
+    ]},
+  { id: "d4", label: "Sáb 5/9", sub: "Museus & parque", title: "Museus, Museumplein e Vondelpark", date: "Sábado, 5 de setembro",
+    periods: [
+      { name: "Manhã 🎨", items: [
+        { icon:"museum", n: "Rijksmuseum", d: "Rembrandt, Vermeer — ingresso com horário marcado", addr: "Museumstraat 1, 1071 XX Amsterdam", dist: "≈2 km · 25 min a pé (ou 10 min de tram)", link:"https://www.rijksmuseum.nl/en/tickets", linkLabel:"rijksmuseum.nl" },
+        { icon:"museum", n: "Van Gogh Museum", d: "maior coleção do artista no mundo", addr: "Museumplein 6, 1071 DJ Amsterdam", dist: "≈2,1 km · 26 min a pé (ou 10 min de tram)", link:"https://tickets.vangoghmuseum.com/", linkLabel:"tickets.vangoghmuseum.com" },
+      ]},
+      { name: "Tarde 🌷", items: [
+        { icon:"park", n: "Piquenique ou caminhada no Vondelpark", d: "parque mais famoso da cidade, entrada livre", addr: "Vondelpark, 1071 AA Amsterdam", dist: "≈2,3 km · 28 min a pé" },
+        { icon:"food", n: "De Pijp + Albert Cuyp Market", d: "mercado de rua, queijos, stroopwafel fresquinho", addr: "Albert Cuypstraat, 1072 CN Amsterdam", dist: "≈2,7 km · 12 min de tram" },
+      ]},
+      { name: "Noite 🍺", items: [
+        { icon:"hall", n: "Foodhallen (mercado gastronômico coberto)", d: "vários pratos diferentes num só lugar", addr: "Bellamyplein 51, 1053 AT Amsterdam", dist: "≈3,1 km · 14 min de tram" },
+      ]},
+    ]},
+  { id: "d5", label: "Dom 6/9", sub: "Vistas & aventura", title: "Vistas, bike e o lado alternativo", date: "Domingo, 6 de setembro",
+    periods: [
+      { name: "Manhã 🚲", items: [
+        { icon:"bike", n: "Alugar bike (MacBike, atrás da Central)", d: "jeito mais amsterdamês de se locomover", addr: "De Ruijterkade 34, 1012 AA Amsterdam", dist: "≈600 m · 7 min a pé", link:"https://www.macbike.nl/en/", linkLabel:"macbike.nl" },
+        { icon:"ferry", n: "Ferry grátis pra Amsterdam Noord", d: "atravessa o rio IJ em minutos, sai atrás da Central", addr: "Buiksloterwegveer, atrás da Centraal Station", dist: "≈600 m · 7 min a pé + 5 min de balsa (grátis)" },
+      ]},
+      { name: "Tarde 🌆", items: [
+        { icon:"view", n: "A'DAM Lookout + balanço 'Over The Edge'", d: "vista 360° da cidade, adrenalina extra a 100m de altura", addr: "Overhoeksplein 5, 1031 KS Amsterdam", dist: "≈1,3 km (a pé + ferry) · 12 min", link:"https://www.adamlookout.com/", linkLabel:"adamlookout.com" },
+        { icon:"ndsm", n: "NDSM Wharf", d: "arte urbana, ex-estaleiro viradinho hipster", addr: "NDSM-plein, 1033 Amsterdam", dist: "15 min de ferry a partir da Central" },
+      ]},
+      { name: "Noite 🌃", items: [
+        { icon:"night", n: "Última noite no centro, De Wallen à noite", d: "canais iluminados, despedida da cidade", addr: "Oudezijds Voorburgwal, 1012 Amsterdam", dist: "≈450 m · 6 min a pé" },
+      ]},
+    ]},
+  { id: "d6", label: "Seg 7/9", sub: "Partida", title: "Últimas horas e partida", date: "Segunda, 7 de setembro",
+    periods: [
+      { name: "Manhã 🧳", items: [
+        { icon:"cafe", n: "Café da manhã com calma no hotel", d: "voo sai 13:00, sem pressa de manhã" },
+        { icon:"gift", n: "Últimas compras / stroopwafel de presente", d: "" },
+        { icon:"flight", n: "Checkout e transfer pro aeroporto", d: "considerar sair com 3h de antecedência" },
+      ]},
+    ]},
+];
+
+const BUCKET = [
+  { icon:"windmill", n: "Zaanse Schans (moinhos de vento)", addr: "Schansend 7, 1509 AW Zaandam", dist: "≈17 km · 17 min de trem (Zaandijk Zaanse Schans) + 10 min a pé", link:"https://www.dezaanseschans.nl/en/", linkLabel:"dezaanseschans.nl" },
+  { icon:"village", n: "Volendam & Marken (vilarejos de pescadores)", addr: "Volendam, Holanda do Norte", dist: "≈20 km · ônibus 316 a partir da Central, ~30-40 min" },
+  { icon:"beer", n: "Heineken Experience", addr: "Stadhouderskade 78, 1072 AE Amsterdam", dist: "≈2,6 km · 13 min de tram (linha 24)", link:"https://www.heinekenexperience.com/en", linkLabel:"heinekenexperience.com" },
+  { icon:"science", n: "NEMO Science Museum", addr: "Oosterdok 2, 1011 VX Amsterdam", dist: "≈1,3 km · 16 min a pé", link:"https://www.nemosciencemuseum.nl/en/", linkLabel:"nemosciencemuseum.nl" },
+  { icon:"body", n: "Body Worlds Amsterdam", addr: "Damrak 66, 1012 LM Amsterdam", dist: "≈450 m · 6 min a pé", link:"https://www.bodyworlds.nl/en/tickets/", linkLabel:"bodyworlds.nl" },
+  { icon:"house", n: "Museum Van Loon (casa-museu do canal)", addr: "Keizersgracht 672, 1017 ET Amsterdam", dist: "≈1,4 km · 18 min a pé", link:"https://www.museumvanloon.nl/", linkLabel:"museumvanloon.nl" },
+  { icon:"cook", n: "Aula de culinária holandesa", d:"" },
+  { icon:"cheese", n: "Provar queijos numa cheese tasting room", d:"" },
+  { icon:"sunset", n: "Pôr do sol em algum rooftop bar", d:"" },
+  { icon:"suitcase", n: "Levar roupa mais quentinha pro barco à noite", d:"" },
+];
+
+const DAYTRIP_GROUPS = [
+  { group: "🚆 De trem — rapidinho (ida e volta no mesmo dia, tranquilo)", items: [
+    { icon:"church", n: "Haarlem", d: "cidade linda, canais e moinhos, dá pra fazer com folga", dist: "15 min de trem direto da Central", link:"https://www.ns.nl/en", linkLabel:"ns.nl (comprar passagem)" },
+    { icon:"tower", n: "Utrecht", d: "canais em dois níveis, torre Dom, vibe universitária", dist: "25 min de trem direto da Central", link:"https://www.ns.nl/en", linkLabel:"ns.nl" },
+    { icon:"house", n: "Rotterdam", d: "arquitetura moderna, bem diferente do resto do país", dist: "40 min de trem direto (intercity)", link:"https://www.ns.nl/en", linkLabel:"ns.nl" },
+    { icon:"palace", n: "Haia (Den Haag)", d: "sede do governo, praia em Scheveningen pertinho", dist: "50 min de trem direto da Central", link:"https://www.ns.nl/en", linkLabel:"ns.nl" },
+    { icon:"house", n: "Delft", d: "cidade da porcelana azul, bem charmosa e pequena", dist: "≈1h de trem, saída a cada 30 min", link:"https://www.ns.nl/en", linkLabel:"ns.nl" },
+  ]},
+  { group: "🌍 De trem — internacional (dá pra ir e voltar, mas é dia cheio)", items: [
+    { icon:"beer", n: "Antuérpia (Bélgica)", d: "a mais viável das internacionais num bate-volta", dist: "≈1h23 de trem direto (Eurocity)", link:"https://www.eurostar.com/", linkLabel:"eurostar.com" },
+    { icon:"square", n: "Bruxelas (Bélgica)", d: "dá pra ir, mas quase 4h de trem no total (ida+volta) — considerar só se topam um dia mais corrido", dist: "≈2h08 de trem direto", link:"https://www.eurostar.com/", linkLabel:"eurostar.com" },
+  ]},
+  { group: "✈️ De avião — Schiphol é pertinho de tudo (dia bem cheio, mas dá)", items: [
+    { icon:"flight", n: "Paris", d: "torre Eiffel relâmpago — só se topam acordar cedo e voltar tarde", dist: "≈1h10 de voo direto (KLM/Air France)" },
+    { icon:"flight", n: "Londres", d: "atravessar o Canal da Mancha num dia só", dist: "≈1h20 de voo direto (KLM/easyJet/British Airways)" },
+    { icon:"flight", n: "Copenhague", d: "opção diferente, menos óbvia", dist: "≈1h20 de voo direto (KLM/SAS/easyJet)" },
+  ]},
+  { group: "🚌 Mais longe, mas vale o dia inteiro", items: [
+    { icon:"village", n: "Giethoorn (a 'Veneza da Holanda')", d: "vilarejo sem ruas, só canais — reservem o dia todo e sem pressa", addr: "Giethoorn, Overijssel", dist: "≈2h-2h30 cada trecho (trem até Steenwijk + ônibus 70)" },
+  ]},
+];
+
+const store = {
+  get(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch(e){ return fallback; } },
+  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+};
+
+let customItems = store.get('ams_custom_items', {});
+let checked = store.get('ams_checked', {});
+let bucketSaved = store.get('ams_bucket_saved', {});
+let daytripSaved = store.get('ams_daytrip_saved', {});
+
+function itemKey(dayId, idx) { return dayId + '|' + idx; }
+function allItemsForDay(day) {
+  const extra = customItems[day.id] || [];
+  return day.periods.map(p => p.items.length).reduce((a,b)=>a+b,0) + extra.length;
+}
+
+function renderTabs() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = DAYS.map((d,i) => {
+    const total = allItemsForDay(d);
+    let done = 0;
+    for (let idx = 0; idx < total; idx++) if (checked[itemKey(d.id, idx)]) done++;
+    return `<div class="tab ${i===0?'active':''}" data-day="${d.id}">
+      <span class="d">${d.label}</span>${d.sub}
+      <span class="count ${done>0?'show':''}">${done}</span>
+    </div>`;
+  }).join('');
+  tabs.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchDay(t.dataset.day)));
+}
+
+function switchDay(dayId) {
+  activeTabId = dayId;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.day === dayId));
+  document.querySelectorAll('.day-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + dayId));
+}
+
+function renderPanels() {
+  const panels = document.getElementById('panels');
+  panels.innerHTML = DAYS.map((day, di) => {
+    let globalIdx = 0;
+    const periodsHtml = day.periods.map(period => {
+      const itemsHtml = period.items.map((it) => {
+        const idx = globalIdx++;
+        const key = itemKey(day.id, idx);
+        const isChecked = !!checked[key];
+        return `<div class="item ${isChecked?'checked':''}" data-key="${key}">
+          <input type="checkbox" ${isChecked?'checked':''} data-key="${key}">
+          ${thumb(it.icon)}
+          <div class="item-txt">
+            <div class="name">${it.n}</div>
+            ${it.d ? `<div class="desc">${it.d}</div>`:''}
+            ${metaHtml(it)}
+          </div>
+        </div>`;
+      }).join('');
+      return `<div class="period"><h3>${period.name}</h3>${itemsHtml}</div>`;
+    }).join('');
+
+    const extra = customItems[day.id] || [];
+    const extraHtml = extra.map((it, ei) => {
+      const idx = globalIdx + ei;
+      const key = itemKey(day.id, idx);
+      const isChecked = !!checked[key];
+      return `<div class="item ${isChecked?'checked':''}" data-key="${key}">
+        <input type="checkbox" ${isChecked?'checked':''} data-key="${key}">
+        ${thumb()}
+        <div class="item-txt"><div class="name">${it.n}</div></div>
+        <button class="del" data-day="${day.id}" data-idx="${ei}">✕</button>
+      </div>`;
+    }).join('');
+
+    return `<div class="day-panel ${di===0?'active':''}" id="panel-${day.id}">
+      <div class="day-header"><h2>${day.title}</h2><p>${day.date}</p></div>
+      ${periodsHtml}
+      <div class="period">
+        <h3>✏️ Ideias de vocês pra esse dia</h3>
+        ${extraHtml || '<div class="desc" style="color:#9ca3af;font-size:13px;padding:4px">nada ainda — adiciona aí embaixo</div>'}
+        <div class="add-row">
+          <input type="text" placeholder="ex: jantar no restaurante X..." data-add-day="${day.id}">
+          <button data-add-btn="${day.id}">Adicionar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  panels.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const key = cb.dataset.key;
+      checked[key] = cb.checked;
+      store.set('ams_checked', checked);
+      cb.closest('.item').classList.toggle('checked', cb.checked);
+      renderTabs();
+      renderProgress();
+      restoreActiveTab();
+    });
+  });
+  panels.querySelectorAll('[data-add-btn]').forEach(btn => btn.addEventListener('click', () => addCustomItem(btn.dataset.addBtn)));
+  panels.querySelectorAll('[data-add-day]').forEach(inp => inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') addCustomItem(inp.dataset.addDay); }));
+  panels.querySelectorAll('.del').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const day = btn.dataset.day, idx = parseInt(btn.dataset.idx);
+      customItems[day].splice(idx, 1);
+      store.set('ams_custom_items', customItems);
+      renderAll();
+    });
+  });
+}
+
+let activeTabId = DAYS[0].id;
+function restoreActiveTab() { switchDay(activeTabId); }
+
+function addCustomItem(dayId) {
+  const input = document.querySelector(`input[data-add-day="${dayId}"]`);
+  const val = input.value.trim();
+  if (!val) return;
+  if (!customItems[dayId]) customItems[dayId] = [];
+  customItems[dayId].push({ n: val });
+  store.set('ams_custom_items', customItems);
+  activeTabId = dayId;
+  renderAll();
+}
+
+function renderProgress() {
+  let totalDone = 0, totalAll = 0;
+  DAYS.forEach(day => {
+    const total = allItemsForDay(day);
+    totalAll += total;
+    for (let idx = 0; idx < total; idx++) if (checked[itemKey(day.id, idx)]) totalDone++;
+  });
+  document.getElementById('progressCount').textContent = `${totalDone} de ${totalAll} experiências escolhidas`;
+  const pct = totalAll ? Math.round((totalDone/totalAll)*100) : 0;
+  document.getElementById('ringFg').setAttribute('stroke-dasharray', `${pct}, 100`);
+}
+
+function renderBucket() {
+  const grid = document.getElementById('bucketGrid');
+  grid.innerHTML = BUCKET.map((b,i) => {
+    const saved = !!bucketSaved[i];
+    return `<div class="bucket-chip ${saved?'saved':''}" data-idx="${i}">
+      ${thumb(b.icon)}
+      <div class="b-txt">
+        <div class="b-name">${b.n}</div>
+        ${metaHtml(b)}
+      </div>
+      <span class="tick">✅</span>
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.bucket-chip').forEach(chip => {
+    chip.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return; // don't toggle when clicking a link
+      const idx = chip.dataset.idx;
+      bucketSaved[idx] = !bucketSaved[idx];
+      store.set('ams_bucket_saved', bucketSaved);
+      renderBucket();
+    });
+  });
+}
+
+function renderDaytrips() {
+  const wrap = document.getElementById('daytripGroups');
+  let html = "";
+  let gi = 0;
+  DAYTRIP_GROUPS.forEach(g => {
+    html += `<h3 style="font-size:13px;text-transform:uppercase;letter-spacing:0.5px;color:#ea580c;margin:18px 0 10px">${g.group}</h3><div class="bucket-grid">`;
+    g.items.forEach((b) => {
+      const key = gi++;
+      const saved = !!daytripSaved[key];
+      html += `<div class="bucket-chip ${saved?'saved':''}" data-key="${key}">
+        ${thumb(b.icon)}
+        <div class="b-txt">
+          <div class="b-name">${b.n}</div>
+          ${b.d ? `<div class="desc" style="margin-top:2px">${b.d}</div>`:''}
+          ${metaHtml(b)}
+        </div>
+        <span class="tick">✅</span>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('.bucket-chip').forEach(chip => {
+    chip.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const key = chip.dataset.key;
+      daytripSaved[key] = !daytripSaved[key];
+      store.set('ams_daytrip_saved', daytripSaved);
+      renderDaytrips();
+    });
+  });
+}
+
+function renderAll() { renderTabs(); renderPanels(); renderProgress(); restoreActiveTab(); }
+renderAll();
+renderBucket();
+renderDaytrips();
+</script>
+</body>
+</html>
